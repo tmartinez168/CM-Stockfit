@@ -1,5 +1,1852 @@
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.45;
+<title>Cleveland Menu Stockfit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --paper:#faf6e3;
+    --paper-raised:#fffdf2;
+    --ink:#1a1611;
+    --ink-soft:#78705f;
+    --line:#e6ddc3;
+    --line-strong:#d0c29c;
+    --accent:#c58d09;
+    --accent-ink:#1a1400;
+    --accent-soft:#f1e3b9;
+    --good:#2e6b4c;
+    --good-soft:#dcece0;
+    --warn:#8a6008;
+    --warn-soft:#f3e6c8;
+    --chip-digital:#2a6694;
+    --chip-digital-soft:#d7e6ef;
+    --chip-offset:#8a5a1f;
+    --chip-offset-soft:#f0e2c6;
+    --shadow:rgba(26,22,17,0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#141008;
+      --paper-raised:#1d1811;
+      --ink:#f7f1dd;
+      --ink-soft:#b7ab8d;
+      --line:#3a3220;
+      --line-strong:#4f4526;
+      --accent:#e0a916;
+      --accent-ink:#1a1400;
+      --accent-soft:#3d3010;
+      --good:#6cbd93;
+      --good-soft:#1c3226;
+      --warn:#e0b054;
+      --warn-soft:#372a10;
+      --chip-digital:#7fb8dd;
+      --chip-digital-soft:#1c3240;
+      --chip-offset:#d9a054;
+      --chip-offset-soft:#33230f;
+      --shadow:rgba(0,0,0,0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#141008;
+    --paper-raised:#1d1811;
+    --ink:#f7f1dd;
+    --ink-soft:#b7ab8d;
+    --line:#3a3220;
+    --line-strong:#4f4526;
+    --accent:#e0a916;
+    --accent-ink:#1a1400;
+    --accent-soft:#3d3010;
+    --good:#6cbd93;
+    --good-soft:#1c3226;
+    --warn:#e0b054;
+    --warn-soft:#372a10;
+    --chip-digital:#7fb8dd;
+    --chip-digital-soft:#1c3240;
+    --chip-offset:#d9a054;
+    --chip-offset-soft:#33230f;
+    --shadow:rgba(0,0,0,0.45);
+    color-scheme: dark;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.45;
+  }
+  .wrap{ max-width:1000px; margin:0 auto; padding:2.75rem 1.5rem 5rem; }
+
+  h1,h2,h3{ font-family:'Fraunces', Georgia, serif; text-wrap:balance; margin:0; }
+  .num, .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; }
+
+  header.masthead{
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-bottom:4px solid var(--accent);
+    border-radius:18px; padding:1.1rem 1.5rem; margin-bottom:2.25rem;
+    box-shadow:0 1px 2px var(--shadow);
+    flex-wrap:wrap;
+  }
+  header.masthead .brand{ display:flex; align-items:center; gap:.9rem; }
+  header.masthead .logo-mark{
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    width:2.7rem; height:2.7rem; border-radius:12px;
+    background:var(--accent); color:var(--accent-ink); font-size:1.35rem;
+  }
+  header.masthead .brand-text{ display:flex; flex-direction:column; gap:.15rem; }
+  header.masthead .eyebrow{
+    font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+    color:var(--ink-soft);
+  }
+  header.masthead h1{ font-size:1.7rem; font-weight:700; letter-spacing:-0.01em; line-height:1.1; }
+  header.masthead .tagline{
+    color:var(--ink); font-size:.82rem; font-weight:600; white-space:nowrap;
+    background:var(--accent-soft); padding:.5rem 1.05rem; border-radius:99px;
+  }
+
+  section{ margin-bottom:2rem; }
+  .panel{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 1px 2px var(--shadow);
+  }
+
+  .ticket{ padding:1.5rem 1.6rem 1.7rem; position:relative; border-left:4px solid var(--accent); }
+  .ticket::before{
+    content:"job ticket"; position:absolute; top:-.62rem; left:1.3rem;
+    background:var(--accent); color:var(--accent-ink);
+    font-size:.68rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    padding:.25rem .65rem; border-radius:99px;
+  }
+  .field-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1.1rem 1.3rem; margin-top:.6rem;
+  }
+  .field label{
+    display:block; font-size:.74rem; font-weight:600; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--ink-soft); margin-bottom:.35rem;
+  }
+  .field .size-row{ display:flex; align-items:center; gap:.4rem; }
+  .field .size-row span{ color:var(--ink-soft); font-weight:600; }
+  input, select{
+    width:100%; font:inherit; font-size:.98rem; color:var(--ink);
+    background:var(--paper); border:1px solid var(--line-strong); border-radius:10px;
+    padding:.5rem .6rem;
+  }
+  input.mono{ font-size:.95rem; }
+  input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:2px solid var(--accent); outline-offset:1px;
+  }
+  details.advanced{ margin-top:1.3rem; }
+  details.advanced summary{
+    cursor:pointer; font-size:.82rem; font-weight:600; color:var(--ink-soft);
+    list-style:none; display:inline-flex; align-items:center; gap:.35rem;
+  }
+  details.advanced summary::before{ content:"▸"; display:inline-block; transition:transform .15s; }
+  details.advanced[open] summary::before{ transform:rotate(90deg); }
+  details.advanced .field-grid{ margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--line); }
+  .hint{ font-size:.78rem; color:var(--ink-soft); margin-top:.3rem; }
+
+  .reco{
+    padding:1.3rem 1.5rem; display:flex; gap:1.1rem; align-items:flex-start;
+    border-left:4px solid var(--accent);
+  }
+  .reco .glyph{ font-size:1.5rem; color:var(--accent); line-height:1.2; }
+  .reco h2{ font-size:1.15rem; font-weight:600; margin-bottom:.3rem; }
+  .reco p{ margin:0; color:var(--ink-soft); font-size:.92rem; }
+  .reco strong{ color:var(--ink); font-weight:700; }
+  .reco.empty{ border-left-color:var(--line-strong); }
+  .reco.empty .glyph{ color:var(--ink-soft); }
+
+  .results-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:.7rem; flex-wrap:wrap; gap:.4rem; }
+  .results-head h2{ font-size:1.2rem; }
+  .results-head .count{ font-size:.8rem; color:var(--ink-soft); }
+
+  .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--paper-raised); box-shadow:0 1px 2px var(--shadow); }
+  table{ border-collapse:collapse; width:100%; min-width:760px; font-size:.88rem; }
+  thead th{
+    text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-soft); font-weight:600; padding:.65rem .75rem; border-bottom:1px solid var(--line);
+    white-space:nowrap; background:var(--paper);
+  }
+  tbody td{ padding:.6rem .75rem; border-bottom:1px solid var(--line); vertical-align:middle; }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr.best{ background:var(--good-soft); }
+  tbody tr.infeasible{ opacity:.55; }
+  td.num, th.num{ text-align:right; }
+  .stack{ display:flex; flex-direction:column; gap:.15rem; }
+  .stack .sub{ font-size:.78rem; color:var(--ink-soft); }
+  .chip{
+    display:inline-block; font-size:.7rem; font-weight:600; padding:.12rem .5rem;
+    border-radius:99px; letter-spacing:.02em;
+  }
+  .chip.digital{ background:var(--chip-digital-soft); color:var(--chip-digital); }
+  .chip.offset{ background:var(--chip-offset-soft); color:var(--chip-offset); }
+  .badge-best{
+    display:inline-block; font-size:.66rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--good); background:var(--good-soft);
+    padding:.14rem .55rem; border-radius:99px; margin-left:.4rem;
+  }
+  .waste-bar{ display:flex; align-items:center; gap:.4rem; justify-content:flex-end; }
+  .waste-track{ width:46px; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+  .waste-fill{ height:100%; background:var(--warn); }
+  .reason{ font-size:.82rem; color:var(--ink-soft); }
+
+  .reco-actions{ margin-top:.7rem; }
+  .diagram-btn{ font-size:.82rem; }
+
+  .imposition{ padding:1.3rem 1.5rem 1.5rem; margin-bottom:2rem; }
+  .imposition-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+  .imposition-head h2{ font-size:1.1rem; font-weight:600; }
+  .imposition-cards{ display:flex; gap:1.4rem; flex-wrap:wrap; }
+  .imposition-card{
+    margin:0; flex:1 1 320px; max-width:460px; border:1px solid var(--line); border-radius:14px;
+    background:var(--paper); padding:1rem 1rem .9rem; text-align:center;
+  }
+  .imposition-card h3{
+    font-family:'Public Sans', sans-serif; font-size:.78rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--ink-soft); margin:0 0 .7rem; text-align:left;
+  }
+  .imposition-card svg{ display:block; margin:0 auto; max-width:100%; height:auto; }
+  .imposition-card figcaption{ font-size:.8rem; color:var(--ink-soft); margin-top:.7rem; line-height:1.4; }
+  .imposition-card figcaption strong{ color:var(--ink); }
+  .imposition-legend{ display:flex; gap:1rem; flex-wrap:wrap; font-size:.76rem; color:var(--ink-soft); margin-top:1rem; }
+  .imposition-legend span{ display:inline-flex; align-items:center; gap:.35rem; }
+  .imposition-legend i{ width:.8rem; height:.8rem; border-radius:2px; display:inline-block; }
+
+  .library summary{
+    cursor:pointer; font-family:'Fraunces', serif; font-size:1.05rem; font-weight:600;
+    padding:1.1rem 1.4rem; list-style:none; display:flex; align-items:center; gap:.5rem;
+  }
+  .library summary::before{ content:"▸"; color:var(--accent); transition:transform .15s; font-size:.9rem; }
+  .library[open] summary::before{ transform:rotate(90deg); }
+  .library-body{ padding:0 1.4rem 1.4rem; }
+  .library .table-scroll{ box-shadow:none; }
+  .library input, .library select{ font-size:.85rem; padding:.35rem .45rem; }
+  .library td, .library th{ padding:.4rem .5rem; }
+  .library td input{ min-width:5.5ch; }
+  #stockTable select{ min-width:5.5rem; }
+  #jobsTable select{ min-width:4.2rem; }
+  #stockTable{ min-width:920px; }
+  .row-actions{ display:flex; gap:.5rem; margin-top:.9rem; }
+  button{
+    font:inherit; font-size:.85rem; font-weight:600; cursor:pointer;
+    border-radius:999px; padding:.55rem 1.05rem; border:1px solid var(--line-strong);
+    background:var(--paper-raised); color:var(--ink);
+  }
+  button.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+  button.ghost{ background:transparent; }
+  button.icon{ padding:.3rem .5rem; font-size:.78rem; border-radius:8px; }
+  button:hover{ filter:brightness(0.97); }
+  .delete-btn{ color:var(--accent); border-color:transparent; background:transparent; }
+
+  .tabbar{
+    display:inline-flex; gap:.3rem; margin-bottom:1.6rem; padding:.35rem;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:99px;
+    box-shadow:0 1px 2px var(--shadow);
+  }
+  .tabbar button{
+    background:transparent; border:1px solid transparent; color:var(--ink-soft);
+    padding:.55rem 1.1rem; border-radius:99px; font-weight:700; font-size:.88rem;
+  }
+  .tabbar button.active{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .tabpanel[hidden]{ display:none; }
+
+  .ticket.settings::before{ content:"press settings"; }
+  .ticket.jobs-ticket::before{ content:"jobs to gang"; }
+
+  .include-cell{ text-align:center; }
+  tbody tr.muted-row{ opacity:.5; }
+
+  .compare-banner{ display:flex; gap:1rem; flex-wrap:wrap; padding:1.3rem 1.5rem; }
+  .compare-stat{ flex:1; min-width:190px; padding:1rem 1.2rem; border-radius:14px; background:var(--paper); border:1px solid var(--line); }
+  .compare-stat .label{ font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-bottom:.35rem; }
+  .compare-stat .value{ font-family:'Fraunces',serif; font-size:1.3rem; font-weight:600; }
+  .compare-stat .sub{ font-size:.78rem; color:var(--ink-soft); margin-top:.2rem; }
+  .compare-stat.win{ border-color:var(--good); background:var(--good-soft); }
+  .compare-note{ padding:0 1.5rem 1.3rem; margin:0; font-size:.85rem; color:var(--ink-soft); }
+  .compare-note strong{ color:var(--ink); }
+
+  .warn-banner{
+    background:var(--warn-soft); border:1px solid var(--warn); color:var(--ink);
+    border-radius:12px; padding:.75rem 1rem; font-size:.82rem; margin-top:1rem;
+  }
+
+  footer.notes{
+    margin-top:2.5rem; padding-top:1.3rem; border-top:1px solid var(--line);
+    font-size:.8rem; color:var(--ink-soft); max-width:70ch;
+  }
+  footer.notes p{ margin:.3rem 0; }
+
+  @media (max-width:640px){
+    header.masthead{ flex-direction:column; align-items:flex-start; }
+    header.masthead .tagline{ text-align:left; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="logo-mark">&#9635;</span>
+      <div class="brand-text">
+        <span class="eyebrow">Cleveland Menu</span>
+        <h1>Stockfit</h1>
+      </div>
+    </div>
+    <div class="tagline">Press-ready stock &amp; cut-down cost planner</div>
+  </header>
+
+  <main>
+    <section class="ticket settings panel">
+      <div class="field-grid">
+        <div class="field">
+          <label for="envA">Max press dimension &mdash; short side (in)</label>
+          <input type="number" id="envA" class="mono" min="1" step="0.001" value="23.375">
+        </div>
+        <div class="field">
+          <label for="envB">Max press dimension &mdash; long side (in)</label>
+          <input type="number" id="envB" class="mono" min="1" step="0.001" value="29">
+        </div>
+        <div class="field">
+          <label for="gap">Gap between pieces (in)</label>
+          <input type="number" id="gap" class="mono" min="0" step="0.0625" value="0">
+        </div>
+        <div class="field">
+          <label for="margin">Sheet edge margin (in)</label>
+          <input type="number" id="margin" class="mono" min="0" step="0.0625" value="0">
+        </div>
+      </div>
+      <p class="hint">Applies to every tab below. Oversize stock is halved along its long side &mdash; repeating until each piece clears the press limit &mdash; before figuring how many pieces fit per press-ready sheet.</p>
+    </section>
+
+    <div class="tabbar">
+      <button type="button" class="active" data-tab="single">Single item</button>
+      <button type="button" data-tab="rollout">Gang run</button>
+    </div>
+
+    <div id="panelSingle" class="tabpanel">
+      <section class="ticket panel">
+        <div class="field-grid">
+          <div class="field">
+            <label for="pieceW">Piece size (in)</label>
+            <div class="size-row">
+              <input type="number" id="pieceW" class="mono" min="0" step="0.0625" value="4">
+              <span>&times;</span>
+              <input type="number" id="pieceH" class="mono" min="0" step="0.0625" value="6">
+            </div>
+          </div>
+          <div class="field">
+            <label for="qty">Quantity needed</label>
+            <input type="number" id="qty" class="mono" min="1" step="1" value="5000">
+          </div>
+          <div class="field">
+            <label for="thicknessFilter">Stock thickness</label>
+            <select id="thicknessFilter"></select>
+          </div>
+          <div class="field">
+            <label for="pressFilter">Press</label>
+            <select id="pressFilter"></select>
+          </div>
+          <div class="field">
+            <label for="colors">Ink colors</label>
+            <input type="number" id="colors" class="mono" min="1" step="1" value="4">
+          </div>
+          <div class="field">
+            <label for="sides">Sides</label>
+            <select id="sides">
+              <option value="1">Simplex (1 side)</option>
+              <option value="2">Duplex (2 sides)</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Offset plates needed = colors &times; sides &mdash; unless the imposition can work-and-turn (or tumble), in which case one combined plate set covers both sides. Digital ignores colors; each side of each press-ready sheet is its own click.</p>
+      </section>
+
+      <section id="recoSection"></section>
+
+      <section class="results">
+        <div class="results-head">
+          <h2>Ranked options</h2>
+          <span class="count" id="resultCount"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="resultsTable">
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Press-ready sheet</th>
+                <th class="num">Up</th>
+                <th class="num">Press sheets</th>
+                <th class="num">Buy (masters)</th>
+                <th class="num">Total cost</th>
+                <th class="num">Cost / M</th>
+                <th class="num">Waste</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="impositionSection" class="imposition panel" hidden>
+        <div class="imposition-head">
+          <h2 id="impositionTitle">Imposition</h2>
+          <button class="ghost icon" type="button" id="impositionClose" aria-label="Close imposition diagram">&#10005;</button>
+        </div>
+        <div id="impositionBody" class="imposition-body"></div>
+      </section>
+    </div>
+
+    <div id="panelRollout" class="tabpanel" hidden>
+      <section class="ticket jobs-ticket panel">
+        <div class="table-scroll">
+          <table id="jobsTable">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Job</th>
+                <th class="num">Width</th>
+                <th class="num">Height</th>
+                <th class="num">Quantity needed</th>
+                <th class="num">Colors</th>
+                <th class="num">Sides</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="jobsBody"></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button class="ghost" id="addJobRow">+ Add job</button>
+          <button class="ghost" id="resetJobs">Reset to example jobs</button>
+        </div>
+        <p class="hint">Enter each job's size and how many you need. Colors &times; sides sets its share of the plate count when it's ganged with the others. Uncheck a job to leave it out of the plan below without losing its row.</p>
+        <div class="field-grid" style="margin-top:1.2rem;">
+          <div class="field">
+            <label for="rolloutThicknessFilter">Stock thickness</label>
+            <select id="rolloutThicknessFilter"></select>
+          </div>
+          <div class="field">
+            <label for="rolloutPressFilter">Press</label>
+            <select id="rolloutPressFilter"></select>
+          </div>
+        </div>
+      </section>
+
+      <section id="rolloutRecoSection"></section>
+
+      <section class="results">
+        <div class="results-head">
+          <h2>Ganged run &mdash; ranked by stock</h2>
+          <span class="count" id="gangCount"></span>
+        </div>
+        <div class="table-scroll">
+          <table id="gangTable">
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Press-ready sheet</th>
+                <th class="num">Press sheets</th>
+                <th class="num">Buy (masters)</th>
+                <th class="num">Total cost</th>
+                <th class="num">Cost / M</th>
+                <th class="num">Waste</th>
+              </tr>
+            </thead>
+            <tbody id="gangBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="results">
+        <div class="results-head">
+          <h2>Lane layout &mdash; best ganged option</h2>
+        </div>
+        <div class="table-scroll">
+          <table id="laneTable">
+            <thead>
+              <tr><th>Version</th><th>Orientation</th><th class="num">Lanes</th><th class="num">Rows</th><th class="num">Per sheet</th><th class="num">Produced</th><th class="num">Needed</th></tr>
+            </thead>
+            <tbody id="laneBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="results">
+        <div class="results-head">
+          <h2>Running each version separately</h2>
+        </div>
+        <div class="table-scroll">
+          <table id="separateTable">
+            <thead>
+              <tr><th>Version</th><th>Best stock</th><th>Press-ready sheet</th><th class="num">Up</th><th class="num">Press sheets</th><th class="num">Buy (masters)</th><th class="num">Total cost</th></tr>
+            </thead>
+            <tbody id="separateBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <details class="library panel">
+      <summary>Stock library &mdash; edit sizes &amp; prices</summary>
+      <div class="library-body">
+        <div class="table-scroll">
+          <table id="stockTable">
+            <thead>
+              <tr>
+                <th>Press</th>
+                <th>Vendor</th>
+                <th class="num">Thickness (pt)</th>
+                <th class="num">Width</th>
+                <th class="num">Height</th>
+                <th class="num">Price / sheet</th>
+                <th class="num">Cost / plate</th>
+                <th class="num">Click cost</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Cost / plate is charged per physical plate &mdash; plates needed = colors &times; sides (set on the job or version), made once and shared across every copy, and across every version on a ganged sheet. Click cost is charged per digital impression &mdash; per side, per press-ready sheet run through the press. Leave the one that doesn't apply at 0.</p>
+        <div class="row-actions">
+          <button class="ghost" id="addRow">+ Add stock</button>
+          <button class="ghost" id="resetStock">Reset to price list</button>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="notes">
+    <p><strong>How this works:</strong> for each stock line, Stockfit compares two ways to cut down an oversized sheet and keeps whichever yields more pieces per master. The plain way halves the longer side (repeated as needed) until the whole sheet fits the press &mdash; e.g. a 26&thinsp;&times;&thinsp;40 sheet becomes two 26&thinsp;&times;&thinsp;20 press-ready sheets at half price each &mdash; then lays your job piece onto that press-ready sheet as a grid in either orientation, also checking &ldquo;dog-leg&rdquo; layouts that split the sheet into two bands so a few pieces can run turned sideways. The custom way instead cuts to the piece's own size: it slices off just enough of one side to exactly bound your piece (not a blind halving), leaving the rest of that side as a separate, reusable <strong>remnant</strong> rather than forcing it through the press at all &mdash; and if the working piece still needs trimming down the other way, it bands that axis to the piece's own depth instead of halving through it. A stock line only switches to the custom cut when it beats (or ties and adds a usable remnant to) the plain halving &mdash; and it's what lets a sheet too oddly shaped for plain halving still run the job.</p>
+    <p>Total cost assumes no spoilage beyond the gap/margin you set, except a tracked remnant, which is set aside as good stock rather than counted as waste. Edits to the stock library are saved in this browser only. Ganged sheets still use the plain halving only &mdash; custom cuts and remnants aren't modeled there yet, since each lane holds a different version at a different size.</p>
+    <p><strong>Plates &amp; clicks:</strong> for an offset run, the number of physical plates needed is colors &times; sides &mdash; set on the job ticket for a single item, or per job in the gang run table &mdash; and each plate is made once and shared no matter how many sheets you print. For a duplex (2-sided) piece, Stockfit checks whether the winning imposition is a plain grid with an even number of columns or rows &mdash; if so, it can work-and-turn (or tumble): one combined plate set is flipped through the press twice instead of a separate plate per side, and the plate count drops to colors &times; 1. Mixed-orientation dog-leg layouts, and every stock line on a ganged sheet, are priced sheetwise (colors &times; sides) since they can't share one turned plate. Set a cost / plate on an offset stock line to price those plates. Set a click cost on a digital stock line and it's charged per side, per press-ready sheet actually run through the press. Leave either at 0 to ignore it.</p>
+    <p><strong>Gang runs:</strong> enter each job's size and the quantity you need, and the tool checks whether ganging every included job together on one shared sheet &mdash; each job getting its own lane, sized to how much width it needs &mdash; beats running each job on its own best stock (plates included, so ganging's plate savings show up in the comparison). Lanes use a single orientation per job (no dog-leg splitting within a lane yet), and it searches every stock line for the combination that produces enough of each job with the fewest press sheets.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DEFAULT_STOCK = [
+    {press:"Digital", vendor:"GPA",      thickness:10, w:13,     h:19, price:0.58, costPerPlate:0, clickCost:0},
+    {press:"Digital", vendor:"GPA",      thickness:12, w:13,     h:19, price:0.64, costPerPlate:0, clickCost:0},
+    {press:"Digital", vendor:"GPA",      thickness:14, w:13,     h:19, price:0.75, costPerPlate:0, clickCost:0},
+    {press:"Digital", vendor:"GPA",      thickness:20, w:13,     h:19, price:0.86, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:10, w:23.375, h:29, price:0.63, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:10, w:25,     h:38, price:0.65, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:12, w:23.375, h:29, price:0.71, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:12, w:26.75,  h:32, price:0.83, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:14, w:23.375, h:29, price:0.82, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:14, w:26,     h:40, price:1.35, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:23.375, h:29, price:1.25, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:23,     h:36, price:1.54, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:23,     h:40, price:1.70, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:26,     h:40, price:2.04, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:28, w:23.375, h:29, price:2.12, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:18,     h:23, price:0.77, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:20,     h:23, price:0.85, costPerPlate:0, clickCost:0},
+    {press:"Offset",  vendor:"Durapoly", thickness:20, w:26,     h:20, price:1.02, costPerPlate:0, clickCost:0}
+  ];
+
+  var STORE_KEY = "stockfit_stock_v1";
+  var stock = loadStock();
+  var lastData = null;      // most recent computeOptions() result, for the imposition diagram
+  var openStockRef = null;  // the stock row (object reference) whose diagram is currently open
+
+  function loadStock(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed) && parsed.length){
+          parsed.forEach(function(r){
+            if(typeof r.costPerPlate !== "number"){
+              r.costPerPlate = typeof r.plateCost === "number" ? r.plateCost : 0; // migrate v4's flat plate cost
+            }
+            delete r.plateCost;
+            if(typeof r.clickCost !== "number") r.clickCost = 0;
+          });
+          return parsed;
+        }
+      }
+    }catch(e){}
+    return DEFAULT_STOCK.slice().map(function(r){ return Object.assign({}, r); });
+  }
+  function saveStock(){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(stock)); }catch(e){}
+  }
+
+  function fmtNum(n, maxDp){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    maxDp = maxDp === undefined ? 3 : maxDp;
+    var r = Math.round(n * Math.pow(10, maxDp)) / Math.pow(10, maxDp);
+    return String(r);
+  }
+  function fmtMoney(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    return "$" + n.toFixed(2);
+  }
+  function fmtPct(n){
+    if(n === null || n === undefined || isNaN(n)) return "—";
+    return Math.round(n * 100) + "%";
+  }
+
+  function cutDown(w, h, envA, envB){
+    var curW = w, curH = h, cuts = 0, perMaster = 1;
+    var maxCuts = 5;
+    function fits(a, b){
+      return Math.min(a, b) <= envA + 1e-6 && Math.max(a, b) <= envB + 1e-6;
+    }
+    while(!fits(curW, curH) && cuts < maxCuts){
+      if(curW >= curH){ curW = curW / 2; } else { curH = curH / 2; }
+      cuts++;
+      perMaster *= 2;
+    }
+    return {w: curW, h: curH, cuts: cuts, perMaster: perMaster, fits: fits(curW, curH)};
+  }
+
+  // Finds the best way to lay a piece onto a sheet: a plain grid in one orientation,
+  // or a "dog-leg" — a guillotine split into two bands where the leftover strip runs
+  // pieces the other way (e.g. 2 upright + 1 turned sideways in the remaining strip).
+  // Besides the count/cols/rows summary already used for cost math, every layout
+  // also carries a "bands" array — one or two {x,y,w,h,cols,rows,pw,ph} boxes, in
+  // the press-ready sheet's own coordinate frame (origin at its top-left corner) —
+  // so the imposition diagram can draw the exact piece grid(s) without redoing
+  // this geometry itself.
+  function bestLayout(sheetW, sheetH, pieceW, pieceH, gap, margin){
+    var uw = sheetW - 2 * margin, uh = sheetH - 2 * margin;
+    if(uw <= 0 || uh <= 0 || pieceW <= 0 || pieceH <= 0) return {count: 0, rotated: false, layout: "none", bands: []};
+    var Wb = uw + gap, Hb = uh + gap;
+    var A = {pw: pieceW, ph: pieceH};
+    var B = {pw: pieceH, ph: pieceW};
+    function cols(o){ return Math.floor(Wb / (o.pw + gap)); }
+    function rows(o){ return Math.floor(Hb / (o.ph + gap)); }
+    function fmtDim(o){ return fmtNum(o.pw) + "×" + fmtNum(o.ph); }
+
+    var colsA = cols(A), rowsA = rows(A), colsB = cols(B), rowsB = rows(B);
+    var best = {count: colsA * rowsA, rotated: false, layout: "grid", cols: colsA, rows: rowsA,
+      bands: [{x: margin, y: margin, w: uw, h: uh, cols: colsA, rows: rowsA, pw: A.pw, ph: A.ph}]};
+    var gridB = {count: colsB * rowsB, rotated: true, layout: "grid", cols: colsB, rows: rowsB,
+      bands: [{x: margin, y: margin, w: uw, h: uh, cols: colsB, rows: rowsB, pw: B.pw, ph: B.ph}]};
+    if(gridB.count > best.count) best = gridB;
+
+    function hSplit(top, bottom){
+      var topCols = cols(top), maxRows = rows(top);
+      var out = null;
+      for(var m = 0; m <= maxRows; m++){
+        var remain = Hb - m * (top.ph + gap);
+        var botCols = cols(bottom);
+        var botRows = Math.floor(remain / (bottom.ph + gap));
+        var total = m * topCols + botRows * botCols;
+        if(!out || total > out.count){
+          var topH = m > 0 ? m * (top.ph + gap) - gap : 0;
+          var botY0 = margin + m * (top.ph + gap);
+          var botH = (sheetH - margin) - botY0;
+          out = {count: total, layout: "dogleg", rotated: false, axis: "h",
+            note: "dog-leg: " + (m * topCols) + " @ " + fmtDim(top) + " + " + (botRows * botCols) + " @ " + fmtDim(bottom),
+            bands: [
+              {x: margin, y: margin, w: uw, h: topH, cols: topCols, rows: m, pw: top.pw, ph: top.ph},
+              {x: margin, y: botY0, w: uw, h: botH, cols: botCols, rows: botRows, pw: bottom.pw, ph: bottom.ph}
+            ]};
+        }
+      }
+      return out;
+    }
+    function vSplit(left, right){
+      var leftRows = rows(left), maxCols = cols(left);
+      var out = null;
+      for(var m = 0; m <= maxCols; m++){
+        var remain = Wb - m * (left.pw + gap);
+        var rightRows = rows(right);
+        var rightCols = Math.floor(remain / (right.pw + gap));
+        var total = m * leftRows + rightCols * rightRows;
+        if(!out || total > out.count){
+          var leftW = m > 0 ? m * (left.pw + gap) - gap : 0;
+          var rightX0 = margin + m * (left.pw + gap);
+          var rightW = (sheetW - margin) - rightX0;
+          out = {count: total, layout: "dogleg", rotated: false, axis: "v",
+            note: "dog-leg: " + (m * leftRows) + " @ " + fmtDim(left) + " + " + (rightCols * rightRows) + " @ " + fmtDim(right),
+            bands: [
+              {x: margin, y: margin, w: leftW, h: uh, cols: m, rows: leftRows, pw: left.pw, ph: left.ph},
+              {x: rightX0, y: margin, w: rightW, h: uh, cols: rightCols, rows: rightRows, pw: right.pw, ph: right.ph}
+            ]};
+        }
+      }
+      return out;
+    }
+
+    [hSplit(A, B), hSplit(B, A), vSplit(A, B), vSplit(B, A)].forEach(function(cand){
+      if(cand && cand.count > best.count) best = cand;
+    });
+
+    return best;
+  }
+
+  // Works out how many finished pieces come off ONE master/parent sheet, and how.
+  // Compares two strategies and keeps whichever yields more pieces per master:
+  //  (a) "even" — the existing approach: repeatedly halve the sheet's longer side
+  //      (piece-agnostic) until the whole sheet clears the press, then impose the
+  //      piece onto that press-ready sheet with bestLayout. Every bit of the sheet
+  //      becomes press stock; any unused area is just imposition waste (%).
+  //  (b) "tailored" — a piece-aware cut: slice off just enough of one axis to
+  //      exactly bound some number of piece-copies (using the piece's own size,
+  //      not a blind halving), leaving the rest of that axis as a separate,
+  //      reusable remnant rather than forcing it through the press at all. If the
+  //      untouched other axis still exceeds the press limit, it's banded into
+  //      press-ready strips sized to the piece's *other* dimension — never by
+  //      halving, since a blind halve can cut straight through a dimension the
+  //      piece needs at full length (and silently zero out the fit).
+  // This is what lets Stockfit do what a pressroom does by eye: peel an oversized
+  // sheet down to exactly what a job needs and bank the leftover for another job,
+  // instead of just quartering everything.
+  function planMasterSheet(masterW, masterH, pieceW, pieceH, envA, envB, gap, margin){
+    var EPS = 1e-6, MIN_REMNANT = 2; // inches — below this a leftover isn't worth tracking
+
+    // (a) even plan — unchanged existing behavior
+    var cd = cutDown(masterW, masterH, envA, envB);
+    var evenPlan = null;
+    if(cd.fits){
+      var evenLayout = bestLayout(cd.w, cd.h, pieceW, pieceH, gap, margin);
+      evenPlan = {
+        tailored: false, perMaster: cd.perMaster, piecesPerPressSheet: evenLayout.count,
+        totalPerMaster: cd.perMaster * evenLayout.count,
+        pressW: cd.w, pressH: cd.h, cuts: cd.cuts, masterW: masterW, masterH: masterH,
+        rotated: evenLayout.rotated, layoutNote: evenLayout.layout === "dogleg" ? evenLayout.note : null,
+        layout: evenLayout, remnant: null
+      };
+    }
+
+    // (b) tailored plan — try both piece orientations, both cut axes
+    var best = null;
+    function tryAxis(sheetLen, otherLen, pieceAlong, pieceOther, axis){
+      if(pieceAlong <= 0 || pieceOther <= 0) return;
+      var n = Math.floor((sheetLen - 2 * margin + gap + EPS) / (pieceAlong + gap));
+      if(n < 1) return;
+      var neededLen = n * (pieceAlong + gap) - gap + 2 * margin;
+      if(neededLen >= sheetLen - EPS) return; // no leftover — no gain over the even plan
+      var remnantLen = sheetLen - neededLen;
+
+      var maxOther;
+      if(neededLen <= envA + EPS) maxOther = envB;
+      else if(neededLen <= envB + EPS) maxOther = envA;
+      else return; // the tailored strip alone can't fit the press at all
+
+      var bandsCount, piecesPerBand, bandOtherLen, bandLayout;
+      if(otherLen <= maxOther + EPS){
+        // the whole working strip already fits the press as one sheet — let
+        // bestLayout find its real count (it may beat a plain n×rows grid)
+        var stripLayout = (axis === "w")
+          ? bestLayout(neededLen, otherLen, pieceW, pieceH, gap, margin)
+          : bestLayout(otherLen, neededLen, pieceW, pieceH, gap, margin);
+        if(stripLayout.count <= 0) return;
+        bandsCount = 1; piecesPerBand = stripLayout.count; bandOtherLen = otherLen;
+        bandLayout = stripLayout;
+      } else {
+        // band the other axis into press-ready strips sized to the piece's other
+        // dimension (never a blind halve, which could cut through pieceAlong)
+        var rowsPerBand = Math.floor((maxOther - 2 * margin + gap + EPS) / (pieceOther + gap));
+        if(rowsPerBand < 1) return;
+        var bandLen = rowsPerBand * (pieceOther + gap) - gap + 2 * margin;
+        var fullBands = Math.floor((otherLen + gap + EPS) / (bandLen + gap));
+        if(fullBands < 1) return;
+        bandsCount = fullBands; piecesPerBand = rowsPerBand * n; bandOtherLen = bandLen;
+        // each band is a plain grid: n copies along the tailored axis, rowsPerBand
+        // along the other — map that to cols/rows of the FINAL press sheet so
+        // turnableAxis can still tell whether it can work-and-turn, and give it
+        // the same "bands" geometry bestLayout() would, for the diagram
+        var bCols = axis === "w" ? n : rowsPerBand, bRows = axis === "w" ? rowsPerBand : n;
+        var bPw = axis === "w" ? pieceAlong : pieceOther, bPh = axis === "w" ? pieceOther : pieceAlong;
+        var bandSheetW = axis === "w" ? neededLen : bandLen, bandSheetH = axis === "w" ? bandLen : neededLen;
+        bandLayout = {layout: "grid", count: piecesPerBand, cols: bCols, rows: bRows,
+          bands: [{x: margin, y: margin, w: bandSheetW - 2 * margin, h: bandSheetH - 2 * margin, cols: bCols, rows: bRows, pw: bPw, ph: bPh}]};
+      }
+
+      var totalPerMaster = bandsCount * piecesPerBand;
+      if(totalPerMaster <= 0) return;
+      var remnant = remnantLen >= MIN_REMNANT
+        ? (axis === "w" ? {w: remnantLen, h: otherLen} : {w: otherLen, h: remnantLen})
+        : null;
+      var cand = {
+        tailored: true, perMaster: bandsCount, piecesPerPressSheet: piecesPerBand,
+        totalPerMaster: totalPerMaster,
+        pressW: axis === "w" ? neededLen : bandOtherLen, pressH: axis === "w" ? bandOtherLen : neededLen,
+        cuts: null, masterW: masterW, masterH: masterH,
+        rotated: false, layoutNote: null, axis: axis,
+        layout: bandLayout, remnant: remnant
+      };
+      if(!best || cand.totalPerMaster > best.totalPerMaster ||
+         (cand.totalPerMaster === best.totalPerMaster && cand.remnant && !best.remnant)){
+        best = cand;
+      }
+    }
+    [[pieceW, pieceH], [pieceH, pieceW]].forEach(function(dim){
+      tryAxis(masterW, masterH, dim[0], dim[1], "w");
+      tryAxis(masterH, masterW, dim[0], dim[1], "h");
+    });
+
+    // Only switch to the tailored cut when it strictly beats plain halving, or
+    // ties it while also handing back a genuine (non-trivial) remnant — a tie
+    // with no remnant is just a different-looking cut with no actual benefit,
+    // so the plain, simpler-to-explain "even" plan stays the story in that case.
+    if(best && evenPlan){
+      if(best.totalPerMaster > evenPlan.totalPerMaster) return best;
+      if(best.totalPerMaster === evenPlan.totalPerMaster && best.remnant) return best;
+      return evenPlan;
+    }
+    if(best) return best;
+    if(evenPlan) return evenPlan;
+    return {tailored: false, perMaster: 0, piecesPerPressSheet: 0, totalPerMaster: 0,
+      pressW: null, pressH: null, cuts: 0, masterW: masterW, masterH: masterH,
+      rotated: false, layoutNote: null, layout: null, remnant: null};
+  }
+
+  // A pure grid imposition with an even column count can be slit down the middle
+  // into two identical mirrored halves ("turn"); an even row count lets it split
+  // top-to-bottom instead ("tumble"). Either way, a duplex job can be run from one
+  // combined plate flipped through the press twice, instead of a separate plate per
+  // side. Mixed-orientation dog-leg layouts aren't symmetric, so they can't turn.
+  function turnableAxis(layout){
+    if(!layout || layout.layout !== "grid" || !layout.count) return null;
+    if(layout.cols > 0 && layout.cols % 2 === 0) return "turn";
+    if(layout.rows > 0 && layout.rows % 2 === 0) return "tumble";
+    return null;
+  }
+
+  // Offset: one plate per ink color, per side — made once and shared across every
+  // copy of the run (and across every version on a ganged sheet) — unless the job
+  // is duplex and its imposition can work-and-turn (or tumble), in which case one
+  // combined plate per color covers both sides. Digital: no plates, but each side
+  // of each press-ready sheet is its own click.
+  function computeSetup(row, pressSheetsCount, colors, sides, turnAxis){
+    var c = Math.max(1, Math.round(colors) || 1);
+    var s = Math.max(1, Math.round(sides) || 1);
+    if(row.press === "Offset"){
+      var duplex = s === 2;
+      var usesWT = duplex && !!turnAxis;
+      var plates = usesWT ? c : c * s;
+      return {cost: plates * (row.costPerPlate || 0), count: plates, unit: "plate", workAndTurn: usesWT ? turnAxis : null, sheetwise: duplex && !usesWT};
+    }
+    var clicks = pressSheetsCount * s;
+    return {cost: clicks * (row.clickCost || 0), count: clicks, unit: "click", workAndTurn: null, sheetwise: false};
+  }
+  function setupLabel(row){
+    return row.press === "Offset" ? "plate" : "click";
+  }
+  function setupNoteText(row, setup){
+    if(!setup || setup.cost <= 0) return "";
+    var plural = setup.count === 1 ? "" : "s";
+    var method = setup.workAndTurn ? (", work-and-" + (setup.workAndTurn === "tumble" ? "tumble" : "turn")) : (setup.sheetwise ? ", sheetwise" : "");
+    return fmtMoney(setup.cost) + " (" + setup.count + " " + setupLabel(row) + plural + method + ")";
+  }
+
+  function distinctSorted(arr){
+    var seen = {}; var out = [];
+    arr.forEach(function(v){ if(!(v in seen)){ seen[v] = true; out.push(v); } });
+    out.sort(function(x,y){ return x - y; });
+    return out;
+  }
+
+  function populateFilterPair(thicknessId, pressId){
+    var thicknesses = distinctSorted(stock.map(function(r){ return r.thickness; }));
+    var presses = [];
+    stock.forEach(function(r){ if(presses.indexOf(r.press) === -1) presses.push(r.press); });
+
+    var tf = document.getElementById(thicknessId);
+    var prevT = tf.value;
+    tf.innerHTML = "";
+    var anyOptT = document.createElement("option");
+    anyOptT.value = ""; anyOptT.textContent = "Any";
+    tf.appendChild(anyOptT);
+    thicknesses.forEach(function(t){
+      var o = document.createElement("option");
+      o.value = t; o.textContent = t + " pt";
+      tf.appendChild(o);
+    });
+    if(prevT && thicknesses.indexOf(Number(prevT)) !== -1) tf.value = prevT;
+
+    var pf = document.getElementById(pressId);
+    var prevP = pf.value;
+    pf.innerHTML = "";
+    var anyOptP = document.createElement("option");
+    anyOptP.value = ""; anyOptP.textContent = "Any";
+    pf.appendChild(anyOptP);
+    presses.forEach(function(p){
+      var o = document.createElement("option");
+      o.value = p; o.textContent = p;
+      pf.appendChild(o);
+    });
+    if(prevP && presses.indexOf(prevP) !== -1) pf.value = prevP;
+  }
+
+  function populateFilters(){
+    populateFilterPair("thicknessFilter", "pressFilter");
+    populateFilterPair("rolloutThicknessFilter", "rolloutPressFilter");
+  }
+
+  function computeOptions(){
+    var pieceW = parseFloat(document.getElementById("pieceW").value);
+    var pieceH = parseFloat(document.getElementById("pieceH").value);
+    var qty = parseInt(document.getElementById("qty").value, 10);
+    var thicknessFilter = document.getElementById("thicknessFilter").value;
+    var pressFilter = document.getElementById("pressFilter").value;
+    var envA = parseFloat(document.getElementById("envA").value) || 23.375;
+    var envB = parseFloat(document.getElementById("envB").value) || 29;
+    var gap = parseFloat(document.getElementById("gap").value) || 0;
+    var margin = parseFloat(document.getElementById("margin").value) || 0;
+    var colors = parseFloat(document.getElementById("colors").value) || 1;
+    var sides = parseFloat(document.getElementById("sides").value) || 1;
+
+    var valid = pieceW > 0 && pieceH > 0 && qty > 0;
+    var rows = stock.filter(function(r){
+      if(thicknessFilter !== "" && Number(thicknessFilter) !== Number(r.thickness)) return false;
+      if(pressFilter !== "" && pressFilter !== r.press) return false;
+      return true;
+    });
+
+    var results = rows.map(function(r){
+      var cd = cutDown(r.w, r.h, envA, envB); // kept for the infeasible-reason message only
+      var out = {stock: r};
+      if(!valid){
+        out.feasible = false;
+        out.reason = "Enter piece size &amp; quantity";
+        return out;
+      }
+      var plan = planMasterSheet(r.w, r.h, pieceW, pieceH, envA, envB, gap, margin);
+      out.pressW = plan.pressW; out.pressH = plan.pressH; out.cuts = plan.cuts; out.perMaster = plan.perMaster;
+      out.tailored = plan.tailored; out.remnant = plan.remnant;
+      out.layout = plan.layout; out.tailoredAxis = plan.axis; // kept for the imposition diagram
+      if(plan.totalPerMaster <= 0){
+        out.feasible = false;
+        out.reason = cd.fits ? "Piece doesn't fit press-ready sheet" : "Can't cut down within press limit";
+        return out;
+      }
+      var pressSheetsNeeded = Math.ceil(qty / plan.piecesPerPressSheet);
+      var mastersNeeded = Math.ceil(pressSheetsNeeded / plan.perMaster);
+      var stockCost = mastersNeeded * r.price;
+      var turnAxis = turnableAxis(plan.layout);
+      var setup = computeSetup(r, pressSheetsNeeded, colors, sides, turnAxis);
+      var setupCost = setup.cost;
+      var totalCost = stockCost + setupCost;
+      var costPerPiece = totalCost / qty;
+      var usedArea = plan.totalPerMaster * pieceW * pieceH;
+      var masterArea = r.w * r.h;
+      // a tailored plan's remnant is reusable stock, not waste — exclude it from
+      // the waste denominator so waste % only reflects material actually pressed
+      var pressedArea = plan.remnant ? Math.max(0, masterArea - plan.remnant.w * plan.remnant.h) : masterArea;
+      var waste = pressedArea > 0 ? 1 - (usedArea / pressedArea) : null;
+
+      out.feasible = true;
+      out.up = plan.piecesPerPressSheet;
+      out.rotated = plan.rotated;
+      out.layoutNote = plan.layoutNote;
+      out.pressSheetsNeeded = pressSheetsNeeded;
+      out.mastersNeeded = mastersNeeded;
+      out.stockCost = stockCost;
+      out.setupCost = setupCost;
+      out.setupCount = setup.count;
+      out.setupUnit = setup.unit;
+      out.setupWorkAndTurn = setup.workAndTurn;
+      out.setupSheetwise = setup.sheetwise;
+      out.totalCost = totalCost;
+      out.costPerPiece = costPerPiece;
+      out.costPerM = costPerPiece * 1000;
+      out.waste = waste;
+      out.turnAxis = turnAxis;
+      return out;
+    });
+
+    results.sort(function(a, b){
+      if(a.feasible && !b.feasible) return -1;
+      if(!a.feasible && b.feasible) return 1;
+      if(a.feasible && b.feasible){
+        if(a.totalCost !== b.totalCost) return a.totalCost - b.totalCost;
+        return (a.waste || 0) - (b.waste || 0);
+      }
+      return 0;
+    });
+
+    return {results: results, valid: valid, pieceW: pieceW, pieceH: pieceH, qty: qty,
+      gap: gap, margin: margin, envA: envA, envB: envB};
+  }
+
+  function stockLabel(r){
+    return r.vendor + " " + fmtNum(r.thickness, 0) + "pt";
+  }
+
+  function renderResults(){
+    var data = computeOptions();
+    lastData = data;
+    var tbody = document.getElementById("resultsBody");
+    tbody.innerHTML = "";
+    var countEl = document.getElementById("resultCount");
+    var feasibleCount = data.results.filter(function(r){ return r.feasible; }).length;
+    countEl.textContent = feasibleCount + " of " + data.results.length + " stock lines fit this job";
+
+    data.results.forEach(function(r, i){
+      var tr = document.createElement("tr");
+      if(!r.feasible){
+        tr.className = "infeasible";
+        tr.innerHTML =
+          '<td><div class="stack"><span>' + stockLabel(r.stock) + '</span>' +
+          '<span class="sub"><span class="chip ' + (r.stock.press === "Digital" ? "digital" : "offset") + '">' + r.stock.press + '</span> ' +
+          fmtNum(r.stock.w) + '×' + fmtNum(r.stock.h) + ' in</span></div></td>' +
+          '<td colspan="7"><span class="reason">' + r.reason + '</span></td>';
+        tbody.appendChild(tr);
+        return;
+      }
+      if(i === 0 || (data.results[0] && data.results[0].totalCost === r.totalCost)) tr.className = "best";
+      var cutNote = r.tailored
+        ? '<span class="sub">custom cut from ' + fmtNum(r.stock.w) + '×' + fmtNum(r.stock.h) + ' (' + r.perMaster + ' up per master)</span>'
+        : (r.cuts > 0
+          ? '<span class="sub">cut from ' + fmtNum(r.stock.w) + '×' + fmtNum(r.stock.h) + ' (' + r.perMaster + ' up per master)</span>'
+          : '<span class="sub">used as-is</span>');
+      var layoutNote = r.layoutNote ? '<span class="sub">' + r.layoutNote + '</span>' : '';
+      var remnantNote = r.remnant
+        ? '<span class="sub">+ ' + fmtNum(r.remnant.w) + '×' + fmtNum(r.remnant.h) + ' in remnant per master, reusable</span>'
+        : '';
+      var setupNote = r.setupCost > 0
+        ? '<span class="sub">' + fmtMoney(r.stockCost) + ' stock + ' + setupNoteText(r.stock, {cost: r.setupCost, count: r.setupCount, workAndTurn: r.setupWorkAndTurn, sheetwise: r.setupSheetwise}) + '</span>'
+        : '';
+      tr.innerHTML =
+        '<td><div class="stack"><span>' + stockLabel(r.stock) +
+          (i === 0 ? '<span class="badge-best">Best</span>' : '') + '</span>' +
+        '<span class="sub"><span class="chip ' + (r.stock.press === "Digital" ? "digital" : "offset") + '">' + r.stock.press + '</span></span></div></td>' +
+        '<td><div class="stack"><span class="mono">' + fmtNum(r.pressW) + '×' + fmtNum(r.pressH) + ' in</span>' + cutNote + layoutNote + remnantNote + '</div></td>' +
+        '<td class="num mono">' + r.up + (r.rotated ? ' ↻' : '') + '</td>' +
+        '<td class="num mono">' + r.pressSheetsNeeded + '</td>' +
+        '<td class="num mono">' + r.mastersNeeded + '</td>' +
+        '<td class="num"><div class="stack" style="align-items:flex-end;"><span class="mono">' + fmtMoney(r.totalCost) + '</span>' + setupNote + '</div></td>' +
+        '<td class="num mono">' + fmtMoney(r.costPerM) + '</td>' +
+        '<td class="num"><div class="waste-bar"><span class="mono">' + fmtPct(r.waste) + '</span>' +
+          '<span class="waste-track"><span class="waste-fill" style="width:' + Math.max(0, Math.min(100, Math.round((r.waste||0)*100))) + '%"></span></span></div></td>' +
+        '<td><button class="icon ghost diagram-btn" type="button" data-action="diagram" data-idx="' + i + '" aria-label="View imposition diagram">&#9638;</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    renderReco(data);
+    refreshImpositionIfOpen();
+  }
+
+  function renderReco(data){
+    var el = document.getElementById("recoSection");
+    var best = data.results.find(function(r){ return r.feasible; });
+    if(!data.valid){
+      el.innerHTML = '<div class="reco panel empty"><span class="glyph">&#9671;</span>' +
+        '<div><h2>Enter a piece size and quantity</h2><p>Fill in the job ticket above to see cost-ranked stock options.</p></div></div>';
+      return;
+    }
+    if(!best){
+      el.innerHTML = '<div class="reco panel empty"><span class="glyph">&#9671;</span>' +
+        '<div><h2>No stock fits this piece size</h2><p>Every line in the stock library is too small once cut down, or the piece doesn’t fit even the full press sheet. Try a smaller piece, a larger press limit, or add stock in the library below.</p></div></div>';
+      return;
+    }
+    var cutPhrase = best.tailored
+      ? ' (custom cut from ' + fmtNum(best.stock.w) + '×' + fmtNum(best.stock.h) + ', ' + best.perMaster + ' up per master sheet)'
+      : (best.cuts > 0
+        ? ' (cut down from ' + fmtNum(best.stock.w) + '×' + fmtNum(best.stock.h) + ', ' + best.perMaster + ' up per master sheet)'
+        : '');
+    var layoutPhrase = best.layoutNote ? ' (' + best.layoutNote + ')' : (best.rotated ? ' (piece rotated 90&deg;)' : '');
+    var setupPhrase = best.setupCost > 0
+      ? ' &mdash; ' + fmtMoney(best.stockCost) + ' stock + ' + setupNoteText(best.stock, {cost: best.setupCost, count: best.setupCount, workAndTurn: best.setupWorkAndTurn, sheetwise: best.setupSheetwise})
+      : '';
+    var remnantPhrase = best.remnant
+      ? ' Each master sheet also leaves a <strong>' + fmtNum(best.remnant.w) + '×' + fmtNum(best.remnant.h) + ' in</strong> remnant &mdash; set it aside, it\'s good stock for another job.'
+      : '';
+    var bestIdx = data.results.indexOf(best);
+    el.innerHTML = '<div class="reco panel">' +
+      '<span class="glyph">&#9673;</span>' +
+      '<div><h2>Best pick: ' + stockLabel(best.stock) + '</h2>' +
+      '<p>Buy <strong>' + best.mastersNeeded + ' master sheet' + (best.mastersNeeded === 1 ? '' : 's') + '</strong> of ' +
+      fmtNum(best.stock.w) + '×' + fmtNum(best.stock.h) + ' in' + cutPhrase + ' &mdash; <strong>' + best.up + ' up</strong>' +
+      layoutPhrase + ' across <strong>' + best.pressSheetsNeeded + ' press-ready sheet' + (best.pressSheetsNeeded === 1 ? '' : 's') + '</strong> ' +
+      'for <strong>' + fmtMoney(best.totalCost) + ' total</strong>' + setupPhrase + ' (' + fmtMoney(best.costPerM) + ' per M, ' + fmtMoney(best.costPerPiece) + '/piece).' + remnantPhrase + '</p>' +
+      '<div class="reco-actions"><button class="ghost diagram-btn" type="button" data-action="diagram" data-idx="' + bestIdx + '">View imposition &rarr;</button></div></div></div>';
+  }
+
+  // ---------- Imposition diagram ----------
+  // Draws small schematics for one feasible result row: how the master sheet
+  // gets cut down (if at all) — the "cut map" — and how the job piece is
+  // actually imposed onto the resulting press-ready sheet — the "piece map".
+  // Pure geometry read back off the row and its plan.layout; no new math.
+  var IMPOSITION_MAX_W = 400, IMPOSITION_MAX_H = 320;
+
+  function svgOpen(w, h, pad){
+    var vw = w + pad * 2, vh = h + pad * 2;
+    return '<svg viewBox="0 0 ' + vw + ' ' + vh + '" width="' + vw + '" height="' + vh + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<g transform="translate(' + pad + ',' + pad + ')">';
+  }
+  function svgClose(){ return '</g></svg>'; }
+  function svgRect(x, y, w, h, fill, stroke, strokeWidth, dash){
+    if(w <= 0 || h <= 0) return "";
+    return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '" ' +
+      'fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + strokeWidth + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' />';
+  }
+  function svgLine(x1, y1, x2, y2, stroke, strokeWidth, dash){
+    return '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2) + '" y2="' + y2.toFixed(2) + '" ' +
+      'stroke="' + stroke + '" stroke-width="' + strokeWidth + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' />';
+  }
+
+  // Draws one band's grid of piece rectangles, scaled. Past a few hundred cells
+  // (or once a cell would be too small to see), shades the band as one block
+  // instead of drawing every piece — the count is already shown in the caption.
+  function svgPieceGrid(band, gap, scale){
+    var pw = band.pw * scale, ph = band.ph * scale, g = gap * scale;
+    var x0 = band.x * scale, y0 = band.y * scale;
+    var blockW = band.cols * (pw + g) - g, blockH = band.rows * (ph + g) - g;
+    if(band.cols * band.rows > 400 || pw < 1.5 || ph < 1.5){
+      return svgRect(x0, y0, blockW, blockH, "var(--accent-soft)", "var(--accent)", 1);
+    }
+    var parts = [];
+    for(var rI = 0; rI < band.rows; rI++){
+      for(var cI = 0; cI < band.cols; cI++){
+        parts.push(svgRect(x0 + cI * (pw + g), y0 + rI * (ph + g), pw, ph, "var(--accent-soft)", "var(--accent)", 1));
+      }
+    }
+    return parts.join("");
+  }
+
+  // One schematic: an outer sheet rect sized sheetW×sheetH (inches), optional
+  // shaded zones (press-ready tiles, remnant/trim), optional piece-grid bands,
+  // optional cut dividers, and an optional work-and-turn/tumble fold line.
+  function buildSheetSVG(sheetW, sheetH, bands, gap, extras){
+    extras = extras || {};
+    if(sheetW <= 0 || sheetH <= 0) return "";
+    var scale = Math.min(IMPOSITION_MAX_W / sheetW, IMPOSITION_MAX_H / sheetH);
+    var pad = 10;
+    var w = sheetW * scale, h = sheetH * scale;
+    var out = svgOpen(w, h, pad);
+    out += svgRect(0, 0, w, h, "var(--paper-raised)", "var(--ink)", 1.5);
+    (extras.shaded || []).forEach(function(s){
+      out += svgRect(s.x * scale, s.y * scale, s.w * scale, s.h * scale, s.fill, s.stroke, 1);
+    });
+    (bands || []).forEach(function(band){
+      if(band.cols > 0 && band.rows > 0) out += svgPieceGrid(band, gap, scale);
+    });
+    (extras.dividers || []).forEach(function(d){
+      out += svgLine(d.x1 * scale, d.y1 * scale, d.x2 * scale, d.y2 * scale, "var(--ink)", 1.25, null);
+    });
+    if(extras.turnLine){
+      var t = extras.turnLine;
+      out += svgLine(t.x1 * scale, t.y1 * scale, t.x2 * scale, t.y2 * scale, "var(--accent)", 2, "2 3");
+    }
+    out += svgClose();
+    return out;
+  }
+
+  // Builds the "cut map" — how the master sheet divides into press-ready
+  // tile(s) plus whatever's left over. Tiles are drawn as plain blocks (no
+  // piece grid) since the piece-map card right next to it shows that detail
+  // at a legible scale; this one is about the cut, not the imposition.
+  function buildMasterCutMap(row){
+    var masterW = row.stock.w, masterH = row.stock.h;
+    var tiles = [], dividers = [], shaded = [];
+    var hasRemnant = false, hasTrim = false;
+
+    function addTrimSliver(x, y, w, h, isRemnant){
+      if(w <= 1e-6 || h <= 1e-6) return;
+      shaded.push({x: x, y: y, w: w, h: h,
+        fill: isRemnant ? "var(--good-soft)" : "var(--line)",
+        stroke: isRemnant ? "var(--good)" : "var(--ink-soft)"});
+      if(isRemnant) hasRemnant = true; else hasTrim = true;
+    }
+
+    if(row.tailored){
+      var axis = row.tailoredAxis;
+      var workingLen = axis === "w" ? row.pressW : row.pressH;
+      var masterLen = axis === "w" ? masterW : masterH;
+      var oneBandOther = axis === "w" ? row.pressH : row.pressW;
+      var bandsCount = row.perMaster;
+      var sliverLen = Math.max(0, masterLen - workingLen);
+      var usedOther = bandsCount * oneBandOther;
+      var otherTotal = axis === "w" ? masterH : masterW;
+
+      for(var i = 0; i < bandsCount; i++){
+        if(axis === "w"){
+          tiles.push({x: 0, y: i * oneBandOther, w: workingLen, h: oneBandOther});
+          if(i > 0) dividers.push({x1: 0, y1: i * oneBandOther, x2: workingLen, y2: i * oneBandOther});
+        } else {
+          tiles.push({x: i * oneBandOther, y: 0, w: oneBandOther, h: workingLen});
+          if(i > 0) dividers.push({x1: i * oneBandOther, y1: 0, x2: i * oneBandOther, y2: workingLen});
+        }
+      }
+      if(axis === "w"){
+        addTrimSliver(workingLen, 0, sliverLen, masterH, !!row.remnant);
+        if(sliverLen > 1e-6) dividers.push({x1: workingLen, y1: 0, x2: workingLen, y2: masterH});
+        if(otherTotal - usedOther > 1e-6){
+          addTrimSliver(0, usedOther, workingLen, otherTotal - usedOther, false);
+          dividers.push({x1: 0, y1: usedOther, x2: workingLen, y2: usedOther});
+        }
+      } else {
+        addTrimSliver(0, workingLen, masterW, sliverLen, !!row.remnant);
+        if(sliverLen > 1e-6) dividers.push({x1: 0, y1: workingLen, x2: masterW, y2: workingLen});
+        if(otherTotal - usedOther > 1e-6){
+          addTrimSliver(usedOther, 0, otherTotal - usedOther, workingLen, false);
+          dividers.push({x1: usedOther, y1: 0, x2: usedOther, y2: workingLen});
+        }
+      }
+    } else {
+      // plain halving: perMaster identical press-ready tiles tile the master exactly
+      var gridCols = Math.max(1, Math.round(masterW / row.pressW));
+      var gridRows = Math.max(1, Math.round(masterH / row.pressH));
+      for(var gr = 0; gr < gridRows; gr++){
+        for(var gc = 0; gc < gridCols; gc++){
+          tiles.push({x: gc * row.pressW, y: gr * row.pressH, w: row.pressW, h: row.pressH});
+          if(gc > 0) dividers.push({x1: gc * row.pressW, y1: gr * row.pressH, x2: gc * row.pressW, y2: (gr + 1) * row.pressH});
+          if(gr > 0) dividers.push({x1: gc * row.pressW, y1: gr * row.pressH, x2: (gc + 1) * row.pressW, y2: gr * row.pressH});
+        }
+      }
+    }
+
+    var tileShaded = tiles.map(function(t){ return {x: t.x, y: t.y, w: t.w, h: t.h, fill: "var(--accent-soft)", stroke: "var(--ink)"}; });
+    var svg = buildSheetSVG(masterW, masterH, [], 0, {shaded: tileShaded.concat(shaded), dividers: dividers});
+    var caption = (row.tailored ? "Custom cut" : "Cut down") + " to <strong>" + fmtNum(row.pressW) + "×" + fmtNum(row.pressH) + " in</strong>" +
+      " (" + row.perMaster + " press-ready sheet" + (row.perMaster === 1 ? "" : "s") + " per master)" +
+      (row.remnant ? ", plus a <strong>" + fmtNum(row.remnant.w) + "×" + fmtNum(row.remnant.h) + " in</strong> reusable remnant."
+        : (hasTrim ? ", plus a narrow trim too small to reuse." : "."));
+    return {
+      html: '<figure class="imposition-card"><h3>Master sheet &mdash; ' + fmtNum(masterW) + '×' + fmtNum(masterH) + ' in</h3>' + svg +
+        '<figcaption>' + caption + '</figcaption></figure>',
+      hasRemnant: hasRemnant, hasTrim: hasTrim
+    };
+  }
+
+  // Builds the "piece map" — the job piece imposed onto the press-ready sheet,
+  // including a dog-leg band divider and/or a work-and-turn/tumble fold line
+  // when they apply.
+  function buildPressReadyMap(row, gap){
+    var dividers = [], turnLine = null;
+    var bands = (row.layout && row.layout.bands) || [];
+    if(row.layout && row.layout.layout === "dogleg" && bands.length === 2){
+      var b0 = bands[0], b1 = bands[1];
+      if(row.layout.axis === "h"){
+        var dy = (b0.y + b0.h + b1.y) / 2;
+        dividers.push({x1: 0, y1: dy, x2: row.pressW, y2: dy});
+      } else {
+        var dx = (b0.x + b0.w + b1.x) / 2;
+        dividers.push({x1: dx, y1: 0, x2: dx, y2: row.pressH});
+      }
+    }
+    if(row.setupWorkAndTurn && row.turnAxis && bands[0]){
+      var gb = bands[0];
+      if(row.turnAxis === "turn"){
+        var half = gb.cols / 2;
+        var tx = gb.x + half * (gb.pw + gap) - gap / 2;
+        turnLine = {x1: tx, y1: 0, x2: tx, y2: row.pressH};
+      } else if(row.turnAxis === "tumble"){
+        var halfR = gb.rows / 2;
+        var ty = gb.y + halfR * (gb.ph + gap) - gap / 2;
+        turnLine = {x1: 0, y1: ty, x2: row.pressW, y2: ty};
+      }
+    }
+    var svg = buildSheetSVG(row.pressW, row.pressH, bands, gap, {dividers: dividers, turnLine: turnLine});
+    var caption = "Imposed <strong>" + row.up + " up</strong>" + (row.rotated ? " (piece rotated 90&deg;)" : "") +
+      (row.layoutNote ? " &mdash; " + row.layoutNote : "") +
+      (row.setupWorkAndTurn ? ". Dashed line = flip for work-and-" + (row.turnAxis === "tumble" ? "tumble" : "turn") + "." : ".");
+    return {
+      html: '<figure class="imposition-card"><h3>Press-ready sheet &mdash; ' + fmtNum(row.pressW) + '×' + fmtNum(row.pressH) + ' in</h3>' + svg +
+        '<figcaption>' + caption + '</figcaption></figure>',
+      hasTurn: !!turnLine
+    };
+  }
+
+  function buildImpositionMarkup(row, job){
+    var cards = [];
+    var hasRemnant = false, hasTrim = false, hasTurn = false, showMaster = row.tailored || row.cuts > 0;
+    if(showMaster){
+      var m = buildMasterCutMap(row);
+      cards.push(m.html);
+      hasRemnant = m.hasRemnant; hasTrim = m.hasTrim;
+    }
+    var p = buildPressReadyMap(row, job.gap);
+    cards.push(p.html);
+    hasTurn = p.hasTurn;
+
+    var legend = '<div class="imposition-legend">' +
+      '<span><i style="background:var(--accent-soft);border:1px solid var(--accent);"></i>Job piece</span>' +
+      (showMaster ? '<span><i style="background:var(--accent-soft);border:1px solid var(--ink);"></i>Press-ready sheet</span>' : '') +
+      (hasRemnant ? '<span><i style="background:var(--good-soft);border:1px solid var(--good);"></i>Reusable remnant</span>' : '') +
+      (hasTrim ? '<span><i style="background:var(--line);border:1px solid var(--ink-soft);"></i>Trim (unused)</span>' : '') +
+      (hasTurn ? '<span><i style="background:transparent;border:1px dashed var(--accent);"></i>Work-and-' + (row.turnAxis === "tumble" ? "tumble" : "turn") + ' fold</span>' : '') +
+      '</div>';
+
+    return '<div class="imposition-cards">' + cards.join("") + '</div>' + legend;
+  }
+
+  function renderImpositionFor(row){
+    document.getElementById("impositionTitle").textContent = "Imposition — " + stockLabel(row.stock) + " (" + fmtNum(row.stock.w) + "×" + fmtNum(row.stock.h) + " in)";
+    document.getElementById("impositionBody").innerHTML = buildImpositionMarkup(row, {gap: (lastData && lastData.gap) || 0, margin: (lastData && lastData.margin) || 0});
+  }
+
+  function openImposition(idx){
+    if(!lastData || !lastData.results[idx] || !lastData.results[idx].feasible) return;
+    var row = lastData.results[idx];
+    openStockRef = row.stock;
+    renderImpositionFor(row);
+    var section = document.getElementById("impositionSection");
+    section.hidden = false;
+    section.scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+
+  function closeImposition(){
+    openStockRef = null;
+    document.getElementById("impositionSection").hidden = true;
+  }
+
+  function refreshImpositionIfOpen(){
+    if(!openStockRef || !lastData) return;
+    var row = lastData.results.find(function(r){ return r.stock === openStockRef; });
+    if(row && row.feasible) renderImpositionFor(row);
+    else closeImposition();
+  }
+
+  function renderStockTable(){
+    var tbody = document.getElementById("stockBody");
+    tbody.innerHTML = "";
+    stock.forEach(function(r, idx){
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><select data-idx="' + idx + '" data-field="press">' +
+          '<option value="Digital"' + (r.press === "Digital" ? " selected" : "") + '>Digital</option>' +
+          '<option value="Offset"' + (r.press === "Offset" ? " selected" : "") + '>Offset</option>' +
+        '</select></td>' +
+        '<td><input type="text" data-idx="' + idx + '" data-field="vendor" value="' + r.vendor + '"></td>' +
+        '<td><input type="number" class="num" data-idx="' + idx + '" data-field="thickness" min="0" step="1" value="' + r.thickness + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="w" min="0" step="0.001" value="' + r.w + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="h" min="0" step="0.001" value="' + r.h + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="price" min="0" step="0.01" value="' + r.price + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="costPerPlate" min="0" step="0.01" value="' + (r.costPerPlate || 0) + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="clickCost" min="0" step="0.001" value="' + (r.clickCost || 0) + '"></td>' +
+        '<td><button class="delete-btn icon" data-idx="' + idx + '" data-action="delete" aria-label="Delete row">&#10005;</button></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function onStockFieldChange(e){
+    var t = e.target;
+    var idx = t.getAttribute("data-idx");
+    var field = t.getAttribute("data-field");
+    if(idx === null || !field) return;
+    idx = Number(idx);
+    var val = t.value;
+    if(field === "thickness" || field === "w" || field === "h" || field === "price" || field === "costPerPlate" || field === "clickCost"){
+      val = parseFloat(val);
+      if(isNaN(val)) val = 0;
+    }
+    stock[idx][field] = val;
+    saveStock();
+    populateFilters();
+    renderResults();
+    renderRolloutResults();
+  }
+
+  function onStockClick(e){
+    var t = e.target.closest("[data-action]");
+    if(!t) return;
+    var action = t.getAttribute("data-action");
+    var idx = Number(t.getAttribute("data-idx"));
+    if(action === "delete"){
+      stock.splice(idx, 1);
+      saveStock();
+      renderStockTable();
+      populateFilters();
+      renderResults();
+      renderRolloutResults();
+    }
+  }
+
+  document.getElementById("addRow").addEventListener("click", function(){
+    stock.push({press: "Offset", vendor: "New vendor", thickness: 20, w: 23.375, h: 29, price: 0, costPerPlate: 0, clickCost: 0});
+    saveStock();
+    renderStockTable();
+    populateFilters();
+    renderResults();
+    renderRolloutResults();
+  });
+
+  document.getElementById("resetStock").addEventListener("click", function(){
+    stock = DEFAULT_STOCK.slice().map(function(r){ return Object.assign({}, r); });
+    saveStock();
+    renderStockTable();
+    populateFilters();
+    renderResults();
+    renderRolloutResults();
+  });
+
+  document.getElementById("stockBody").addEventListener("change", onStockFieldChange);
+  document.getElementById("stockBody").addEventListener("click", onStockClick);
+
+  function onDiagramClick(e){
+    var btn = e.target.closest('[data-action="diagram"]');
+    if(!btn) return;
+    openImposition(Number(btn.getAttribute("data-idx")));
+  }
+  document.getElementById("resultsBody").addEventListener("click", onDiagramClick);
+  document.getElementById("recoSection").addEventListener("click", onDiagramClick);
+  document.getElementById("impositionClose").addEventListener("click", closeImposition);
+
+  // Number/text fields only need "input" (it already fires on every keystroke,
+  // including the final one); <select>s only need "change". Binding BOTH to the
+  // same handler on a number field double-fires it — once on input, again later
+  // on blur's native "change" — and that second, redundant render can land
+  // mid-click if a user types a value and then immediately clicks a results-row
+  // button without tabbing away first, replacing the button out from under the
+  // in-flight click before it completes. One event per field type avoids that.
+  ["pieceW","pieceH","qty","colors"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", renderResults);
+  });
+  ["thicknessFilter","pressFilter","sides"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", renderResults);
+  });
+  ["envA","envB","gap","margin"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", function(){ renderResults(); renderRolloutResults(); });
+  });
+
+  // ---------- Tabs ----------
+  document.querySelectorAll(".tabbar button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".tabbar button").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var tab = btn.getAttribute("data-tab");
+      document.getElementById("panelSingle").hidden = tab !== "single";
+      document.getElementById("panelRollout").hidden = tab !== "rollout";
+    });
+  });
+
+  // ---------- Roll-out: jobs to gang ----------
+  var DEFAULT_JOBS = [
+    {name:"Dinner", w:8.5, h:14, qty:2200, colors:4, sides:1, include:true},
+    {name:"Lunch",  w:8.5, h:14, qty:1500, colors:4, sides:1, include:true},
+    {name:"Brunch", w:8.5, h:14, qty:900,  colors:4, sides:1, include:true}
+  ];
+  var JOBS_KEY = "stockfit_jobs_v1";
+  var jobs = loadJobs();
+
+  function loadJobs(){
+    try{
+      var raw = localStorage.getItem(JOBS_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Array.isArray(parsed) && parsed.length){
+          parsed.forEach(function(r){
+            if(typeof r.colors !== "number") r.colors = 4;
+            if(typeof r.sides !== "number") r.sides = 1;
+            if(typeof r.qty !== "number") r.qty = 0;
+          });
+          return parsed;
+        }
+      }
+    }catch(e){}
+    return DEFAULT_JOBS.slice().map(function(r){ return Object.assign({}, r); });
+  }
+  function saveJobs(){
+    try{ localStorage.setItem(JOBS_KEY, JSON.stringify(jobs)); }catch(e){}
+  }
+  function escapeAttr(s){
+    return String(s === null || s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  }
+
+  function renderJobsTable(){
+    var tbody = document.getElementById("jobsBody");
+    tbody.innerHTML = "";
+    jobs.forEach(function(r, idx){
+      var tr = document.createElement("tr");
+      if(!r.include) tr.className = "muted-row";
+      tr.innerHTML =
+        '<td class="include-cell"><input type="checkbox" data-idx="' + idx + '" data-field="include" ' + (r.include ? "checked" : "") + '></td>' +
+        '<td><input type="text" data-idx="' + idx + '" data-field="name" value="' + escapeAttr(r.name) + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="w" min="0" step="0.001" value="' + r.w + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="h" min="0" step="0.001" value="' + r.h + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="qty" min="0" step="1" value="' + (r.qty || 0) + '"></td>' +
+        '<td><input type="number" class="num mono" data-idx="' + idx + '" data-field="colors" min="1" step="1" value="' + (r.colors || 4) + '"></td>' +
+        '<td><select data-idx="' + idx + '" data-field="sides">' +
+          '<option value="1"' + (Number(r.sides) === 2 ? "" : " selected") + '>1</option>' +
+          '<option value="2"' + (Number(r.sides) === 2 ? " selected" : "") + '>2</option>' +
+        '</select></td>' +
+        '<td><button class="delete-btn icon" data-idx="' + idx + '" data-action="delete" aria-label="Delete row">&#10005;</button></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function onJobsChange(e){
+    var t = e.target;
+    var idx = t.getAttribute("data-idx");
+    var field = t.getAttribute("data-field");
+    if(idx === null || !field) return;
+    idx = Number(idx);
+    if(field === "include"){
+      jobs[idx].include = t.checked;
+    } else if(field === "name"){
+      jobs[idx][field] = t.value;
+    } else {
+      var v = parseFloat(t.value);
+      jobs[idx][field] = isNaN(v) ? 0 : v;
+    }
+    saveJobs();
+    renderRolloutResults();
+  }
+  function onJobsClick(e){
+    var t = e.target.closest("[data-action]");
+    if(!t) return;
+    if(t.getAttribute("data-action") === "delete"){
+      jobs.splice(Number(t.getAttribute("data-idx")), 1);
+      saveJobs();
+      renderJobsTable();
+      renderRolloutResults();
+    }
+  }
+  document.getElementById("jobsBody").addEventListener("change", onJobsChange);
+  document.getElementById("jobsBody").addEventListener("click", onJobsClick);
+  document.getElementById("addJobRow").addEventListener("click", function(){
+    jobs.push({name: "New job", w: 8.5, h: 14, qty: 0, colors: 4, sides: 1, include: true});
+    saveJobs();
+    renderJobsTable();
+    renderRolloutResults();
+  });
+  document.getElementById("resetJobs").addEventListener("click", function(){
+    jobs = DEFAULT_JOBS.slice().map(function(r){ return Object.assign({}, r); });
+    saveJobs();
+    renderJobsTable();
+    renderRolloutResults();
+  });
+
+  // ---------- Roll-out: gang-layout search ----------
+  // Each version gets a full-height (or full-width) lane on the shared sheet;
+  // this finds the minimum number of gang sheets so every lane's width fits.
+  function bruteBestGangForSheet(items, sheetW, sheetH, gap, margin){
+    var best = null;
+    [[sheetW, sheetH], [sheetH, sheetW]].forEach(function(dim){
+      var uw = dim[0] - 2 * margin, uh = dim[1] - 2 * margin;
+      if(uw <= 0 || uh <= 0) return;
+      var Wb = uw + gap, Hb = uh + gap;
+      var n = items.length;
+      var optsPerItem = items.map(function(it){
+        var opts = [];
+        [[it.w, it.h], [it.h, it.w]].forEach(function(pd){
+          var pw = pd[0], ph = pd[1];
+          if(pw <= 0 || ph <= 0) return;
+          var rows = Math.floor(Hb / (ph + gap));
+          if(rows > 0) opts.push({pw: pw, ph: ph, rows: rows, unitCost: pw + gap});
+        });
+        return opts;
+      });
+      if(optsPerItem.some(function(o){ return o.length === 0; })) return;
+      var bruteForce = n <= 10;
+      var combos = bruteForce ? Math.pow(2, n) : 1;
+      for(var c = 0; c < combos; c++){
+        var chosen = optsPerItem.map(function(opts, idx){
+          if(!bruteForce) return opts.reduce(function(a, b){ return (b.rows / b.unitCost) > (a.rows / a.unitCost) ? b : a; });
+          return opts.length > 1 ? opts[(c >> idx) & 1] : opts[0];
+        });
+        var budget = Wb;
+        var hi = 1;
+        for(var i = 0; i < n; i++){
+          var need = items[i].qty > 0 ? Math.ceil(items[i].qty / chosen[i].rows) : 0;
+          if(need > hi) hi = need;
+        }
+        (function(){
+          function widthAt(N){
+            var w = 0;
+            for(var i = 0; i < n; i++){
+              var cols = items[i].qty > 0 ? Math.ceil(items[i].qty / (N * chosen[i].rows)) : 0;
+              w += cols * chosen[i].unitCost;
+            }
+            return w;
+          }
+          if(widthAt(hi) > budget + 1e-9) return;
+          var lo = 1, hiB = hi;
+          while(lo < hiB){
+            var mid = Math.floor((lo + hiB) / 2);
+            if(widthAt(mid) <= budget + 1e-9) hiB = mid; else lo = mid + 1;
+          }
+          var N = Math.max(1, hiB);
+          if(!best || N < best.N){
+            var lanes = items.map(function(it, idx){
+              var cols = it.qty > 0 ? Math.ceil(it.qty / (N * chosen[idx].rows)) : 0;
+              return {
+                name: it.name, pw: chosen[idx].pw, ph: chosen[idx].ph,
+                cols: cols, rows: chosen[idx].rows,
+                producedPerSheet: cols * chosen[idx].rows,
+                produced: cols * chosen[idx].rows * N, qty: it.qty
+              };
+            });
+            best = {sheetW: dim[0], sheetH: dim[1], N: N, lanes: lanes};
+          }
+        })();
+        if(!bruteForce) break;
+      }
+    });
+    return best;
+  }
+
+  function computeGangPlan(items, stockRows, envA, envB, gap, margin){
+    var included = items.filter(function(it){ return it.include && it.qty > 0 && it.w > 0 && it.h > 0; });
+    var results = stockRows.map(function(row){
+      var cd = cutDown(row.w, row.h, envA, envB);
+      var out = {stock: row, pressW: cd.w, pressH: cd.h, cuts: cd.cuts, perMaster: cd.perMaster};
+      if(!cd.fits){ out.feasible = false; out.reason = "Can't cut down within press limit"; return out; }
+      if(!included.length){ out.feasible = false; out.reason = "No versions included"; return out; }
+      var best = bruteBestGangForSheet(included, cd.w, cd.h, gap, margin);
+      if(!best){ out.feasible = false; out.reason = "Not enough width for a lane per version (" + included.length + " included)"; return out; }
+      var mastersNeeded = Math.ceil(best.N / cd.perMaster);
+      var stockCost = mastersNeeded * row.price;
+      // Every version shares the same plates on a ganged sheet, so the run needs
+      // enough plates to cover whichever included version uses the most colors/sides.
+      var groupColors = included.reduce(function(m, it){ return Math.max(m, it.colors || 1); }, 1);
+      var groupSides = included.reduce(function(m, it){ return Math.max(m, it.sides || 1); }, 1);
+      // Work-and-turn isn't modeled for ganged sheets: each lane holds a different
+      // version at a different size, so there's no single symmetric split that turns
+      // all of them at once. Duplex versions on a gang always price as sheetwise.
+      var setup = computeSetup(row, best.N, groupColors, groupSides, null);
+      var setupCost = setup.cost;
+      var totalCost = stockCost + setupCost;
+      var totalPieces = included.reduce(function(s, it){ return s + it.qty; }, 0);
+      var usedArea = best.lanes.reduce(function(s, l){ return s + l.producedPerSheet * (l.pw * l.ph); }, 0);
+      var sheetArea = best.sheetW * best.sheetH;
+      out.feasible = true;
+      out.pressSheetsNeeded = best.N;
+      out.mastersNeeded = mastersNeeded;
+      out.stockCost = stockCost;
+      out.setupCost = setupCost;
+      out.setupCount = setup.count;
+      out.setupSheetwise = setup.sheetwise;
+      out.totalCost = totalCost;
+      out.totalPieces = totalPieces;
+      out.costPerM = totalPieces > 0 ? (totalCost / totalPieces) * 1000 : null;
+      out.waste = sheetArea > 0 ? 1 - (usedArea / sheetArea) : null;
+      out.lanes = best.lanes;
+      out.gangSheetW = best.sheetW; out.gangSheetH = best.sheetH;
+      return out;
+    });
+    results.sort(function(a, b){
+      if(a.feasible && !b.feasible) return -1;
+      if(!a.feasible && b.feasible) return 1;
+      if(a.feasible && b.feasible) return a.totalCost - b.totalCost;
+      return 0;
+    });
+    return results;
+  }
+
+  function computeSeparatePlan(items, stockRows, envA, envB, gap, margin){
+    var included = items.filter(function(it){ return it.include && it.qty > 0 && it.w > 0 && it.h > 0; });
+    var perItem = included.map(function(it){
+      var bestRes = null;
+      stockRows.forEach(function(row){
+        var plan = planMasterSheet(row.w, row.h, it.w, it.h, envA, envB, gap, margin);
+        if(plan.totalPerMaster <= 0) return;
+        var pressSheetsNeeded = Math.ceil(it.qty / plan.piecesPerPressSheet);
+        var mastersNeeded = Math.ceil(pressSheetsNeeded / plan.perMaster);
+        var stockCost = mastersNeeded * row.price;
+        var turnAxis = turnableAxis(plan.layout);
+        var setup = computeSetup(row, pressSheetsNeeded, it.colors, it.sides, turnAxis); // each version run on its own needs its own plates/clicks (unless it can work-and-turn)
+        var setupCost = setup.cost;
+        var totalCost = stockCost + setupCost;
+        if(!bestRes || totalCost < bestRes.totalCost){
+          bestRes = {
+            item: it, stock: row, pressW: plan.pressW, pressH: plan.pressH, cuts: plan.cuts, perMaster: plan.perMaster,
+            tailored: plan.tailored, remnant: plan.remnant,
+            up: plan.piecesPerPressSheet, pressSheetsNeeded: pressSheetsNeeded, mastersNeeded: mastersNeeded,
+            stockCost: stockCost, setupCost: setupCost, setupCount: setup.count,
+            setupWorkAndTurn: setup.workAndTurn, setupSheetwise: setup.sheetwise, totalCost: totalCost
+          };
+        }
+      });
+      return bestRes || {item: it, infeasible: true};
+    });
+    var total = perItem.reduce(function(s, r){ return s + (r.infeasible ? 0 : r.totalCost); }, 0);
+    var totalSetup = perItem.reduce(function(s, r){ return s + (r.infeasible ? 0 : r.setupCost); }, 0);
+    return {perItem: perItem, total: total, totalSetup: totalSetup, anyInfeasible: perItem.some(function(r){ return r.infeasible; })};
+  }
+
+  function renderGangTable(results){
+    var tbody = document.getElementById("gangBody");
+    tbody.innerHTML = "";
+    document.getElementById("gangCount").textContent =
+      results.filter(function(r){ return r.feasible; }).length + " of " + results.length + " stock lines can gang every included version";
+    results.forEach(function(r, i){
+      var tr = document.createElement("tr");
+      if(!r.feasible){
+        tr.className = "infeasible";
+        tr.innerHTML = '<td>' + stockLabel(r.stock) + '</td><td colspan="6"><span class="reason">' + r.reason + '</span></td>';
+        tbody.appendChild(tr);
+        return;
+      }
+      if(i === 0) tr.className = "best";
+      var cutNote = r.cuts > 0
+        ? '<span class="sub">cut from ' + fmtNum(r.stock.w) + '×' + fmtNum(r.stock.h) + ' (' + r.perMaster + ' up per master)</span>'
+        : '<span class="sub">used as-is</span>';
+      var setupNote = r.setupCost > 0
+        ? '<span class="sub">' + fmtMoney(r.stockCost) + ' stock + ' + setupNoteText(r.stock, {cost: r.setupCost, count: r.setupCount, sheetwise: r.setupSheetwise}) + (r.stock.press === "Digital" ? " (run once)" : " (shared across every version)") + '</span>'
+        : '';
+      tr.innerHTML =
+        '<td><div class="stack"><span>' + stockLabel(r.stock) + (i === 0 ? '<span class="badge-best">Best</span>' : '') + '</span>' +
+        '<span class="sub"><span class="chip ' + (r.stock.press === "Digital" ? "digital" : "offset") + '">' + r.stock.press + '</span></span></div></td>' +
+        '<td><div class="stack"><span class="mono">' + fmtNum(r.gangSheetW) + '×' + fmtNum(r.gangSheetH) + ' in</span>' + cutNote + '</div></td>' +
+        '<td class="num mono">' + r.pressSheetsNeeded + '</td>' +
+        '<td class="num mono">' + r.mastersNeeded + '</td>' +
+        '<td class="num"><div class="stack" style="align-items:flex-end;"><span class="mono">' + fmtMoney(r.totalCost) + '</span>' + setupNote + '</div></td>' +
+        '<td class="num mono">' + fmtMoney(r.costPerM) + '</td>' +
+        '<td class="num"><div class="waste-bar"><span class="mono">' + fmtPct(r.waste) + '</span>' +
+        '<span class="waste-track"><span class="waste-fill" style="width:' + Math.max(0, Math.min(100, Math.round((r.waste || 0) * 100))) + '%"></span></span></div></td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderLaneTable(best){
+    var tbody = document.getElementById("laneBody");
+    tbody.innerHTML = "";
+    if(!best || !best.feasible){
+      tbody.innerHTML = '<tr><td colspan="7"><span class="reason">No ganged option available for the current filters.</span></td></tr>';
+      return;
+    }
+    best.lanes.forEach(function(l){
+      var overage = l.produced - l.qty;
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + escapeAttr(l.name) + "</td>" +
+        '<td class="mono">' + fmtNum(l.pw) + "×" + fmtNum(l.ph) + "</td>" +
+        '<td class="num mono">' + l.cols + "</td>" +
+        '<td class="num mono">' + l.rows + "</td>" +
+        '<td class="num mono">' + l.producedPerSheet + "</td>" +
+        '<td class="num mono">' + l.produced + (overage > 0 ? ' <span class="sub">(+' + overage + ")</span>" : "") + "</td>" +
+        '<td class="num mono">' + l.qty + "</td>";
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderSeparateTable(plan){
+    var tbody = document.getElementById("separateBody");
+    tbody.innerHTML = "";
+    plan.perItem.forEach(function(r){
+      var tr = document.createElement("tr");
+      if(r.infeasible){
+        tr.innerHTML = "<td>" + escapeAttr(r.item.name) + '</td><td colspan="6"><span class="reason">No stock fits this version</span></td>';
+        tbody.appendChild(tr);
+        return;
+      }
+      var cutNote = r.tailored ? "custom cut from " + fmtNum(r.stock.w) + "×" + fmtNum(r.stock.h)
+        : (r.cuts > 0 ? "cut from " + fmtNum(r.stock.w) + "×" + fmtNum(r.stock.h) : "used as-is");
+      var remnantNote = r.remnant
+        ? '<span class="sub">+ ' + fmtNum(r.remnant.w) + '×' + fmtNum(r.remnant.h) + ' in remnant per master</span>'
+        : '';
+      var setupNote = r.setupCost > 0
+        ? '<span class="sub">+ ' + setupNoteText(r.stock, {cost: r.setupCost, count: r.setupCount, workAndTurn: r.setupWorkAndTurn, sheetwise: r.setupSheetwise}) + '</span>'
+        : '';
+      tr.innerHTML =
+        "<td>" + escapeAttr(r.item.name) + "</td>" +
+        "<td>" + stockLabel(r.stock) + "</td>" +
+        '<td><div class="stack"><span class="mono">' + fmtNum(r.pressW) + "×" + fmtNum(r.pressH) + '</span><span class="sub">' + cutNote + "</span>" + remnantNote + "</div></td>" +
+        '<td class="num mono">' + r.up + "</td>" +
+        '<td class="num mono">' + r.pressSheetsNeeded + "</td>" +
+        '<td class="num mono">' + r.mastersNeeded + "</td>" +
+        '<td class="num"><div class="stack" style="align-items:flex-end;"><span class="mono">' + fmtMoney(r.totalCost) + '</span>' + setupNote + '</div></td>';
+      tbody.appendChild(tr);
+    });
+    var trTotal = document.createElement("tr");
+    trTotal.innerHTML = '<td colspan="6" style="text-align:right;font-weight:600;">Total' +
+      (plan.totalSetup > 0 ? ' <span class="sub" style="font-weight:400;">(incl. ' + fmtMoney(plan.totalSetup) + ' in plates/clicks)</span>' : '') +
+      '</td><td class="num mono" style="font-weight:600;">' + fmtMoney(plan.total) + "</td>";
+    tbody.appendChild(trTotal);
+  }
+
+  function renderRolloutReco(bestGang, sepPlan){
+    var el = document.getElementById("rolloutRecoSection");
+    if(!bestGang && !sepPlan.perItem.length){
+      el.innerHTML = '<div class="reco panel empty"><span class="glyph">&#9671;</span>' +
+        "<div><h2>Add jobs to see a plan</h2><p>Enter at least one job above with a quantity to compare ganging every version together against running each one separately.</p></div></div>";
+      return;
+    }
+    var gangCost = bestGang ? bestGang.totalCost : null;
+    var sepCost = sepPlan.total;
+    var gangWins = gangCost !== null && gangCost <= sepCost;
+    var diff = gangCost !== null ? Math.abs(gangCost - sepCost) : null;
+    var pct = gangCost !== null && sepCost > 0 ? Math.round((diff / Math.max(gangCost, sepCost)) * 100) : null;
+
+    var setupWord = bestGang && bestGang.stock.press === "Digital" ? "clicks" : "plates";
+    var setupDelta = bestGang ? sepPlan.totalSetup - bestGang.setupCost : null; // >0: ganging is cheaper in plates/clicks
+    var stockDelta = bestGang ? (bestGang.totalCost - bestGang.setupCost) - (sepCost - sepPlan.totalSetup) : null; // >0: ganging uses more paper
+
+    var detail = "";
+    if(gangCost !== null){
+      if(gangWins){
+        if(setupDelta > 0 && stockDelta < 0){
+          detail = " It wins on both counts &mdash; " + fmtMoney(setupDelta) + " less in " + setupWord + " and " + fmtMoney(-stockDelta) + " less in paper than running each job separately.";
+        } else if(setupDelta > 0){
+          detail = " Sharing one run instead of " + sepPlan.perItem.length + " saves " + fmtMoney(setupDelta) + " in " + setupWord + " alone.";
+        } else if(stockDelta < 0){
+          detail = " The shared sheet uses " + fmtMoney(-stockDelta) + " less paper than cutting each job down on its own.";
+        }
+      } else {
+        if(setupDelta > 0 && stockDelta > 0){
+          detail = " Sharing one run instead of " + sepPlan.perItem.length + " would save " + fmtMoney(setupDelta) + " in " + setupWord + ", but the ganged sheet needs " + fmtMoney(stockDelta) + " more in paper than running each job on its own best stock &mdash; enough to erase that savings and then some.";
+        } else if(setupDelta > 0){
+          detail = " Sharing one run instead of " + sepPlan.perItem.length + " would still save " + fmtMoney(setupDelta) + " in " + setupWord + ", but not enough to close the rest of the gap.";
+        }
+      }
+    }
+
+    var html = '<div class="reco panel" style="padding:0;">' +
+      '<div class="compare-banner">' +
+      '<div class="compare-stat' + (gangWins ? " win" : "") + '"><div class="label">Ganged on one sheet</div>' +
+      '<div class="value">' + (bestGang ? fmtMoney(bestGang.totalCost) : "—") + '</div>' +
+      '<div class="sub">' + (bestGang ? stockLabel(bestGang.stock) + " &middot; " + bestGang.pressSheetsNeeded + " press sheets" +
+        (bestGang.setupCost > 0 ? " &middot; " + setupNoteText(bestGang.stock, {cost: bestGang.setupCost, count: bestGang.setupCount, sheetwise: bestGang.setupSheetwise}) + ", shared" : "") : "no feasible stock") + '</div></div>' +
+      '<div class="compare-stat' + (!gangWins && gangCost !== null ? " win" : "") + '"><div class="label">Running each version separately</div>' +
+      '<div class="value">' + fmtMoney(sepCost) + '</div>' +
+      '<div class="sub">' + sepPlan.perItem.length + ' version' + (sepPlan.perItem.length === 1 ? "" : "s") +
+        (sepPlan.totalSetup > 0 ? " &middot; " + fmtMoney(sepPlan.totalSetup) + " " + setupWord + " (one per version)" : "") +
+        (sepPlan.anyInfeasible ? " &middot; some infeasible" : "") + '</div></div>' +
+      '</div>' +
+      '<p class="compare-note">' + (gangCost !== null
+        ? '<strong>' + (gangWins ? "Ganging wins" : "Running separately wins") + '</strong> by ' + fmtMoney(diff) + (pct !== null ? " (" + pct + "%)" : "") + " for these jobs." + detail
+        : "No stock line has room for a lane per included job all at once &mdash; that many different sizes rarely fit on one sheet together. Uncheck a few jobs above (try pairing just your low-volume jobs, like a small special-order item with a compatible size) to test smaller gang groups; the separate-run plan below still covers everything in the meantime.") +
+      '</p></div>';
+    el.innerHTML = html;
+  }
+
+  function renderRolloutResults(){
+    var thicknessFilter = document.getElementById("rolloutThicknessFilter").value;
+    var pressFilter = document.getElementById("rolloutPressFilter").value;
+    var envA = parseFloat(document.getElementById("envA").value) || 23.375;
+    var envB = parseFloat(document.getElementById("envB").value) || 29;
+    var gap = parseFloat(document.getElementById("gap").value) || 0;
+    var margin = parseFloat(document.getElementById("margin").value) || 0;
+
+    var rows = stock.filter(function(r){
+      if(thicknessFilter !== "" && Number(thicknessFilter) !== Number(r.thickness)) return false;
+      if(pressFilter !== "" && pressFilter !== r.press) return false;
+      return true;
+    });
+
+    var items = jobs.map(function(j){
+      return {name: j.name, w: j.w, h: j.h, qty: j.qty || 0, include: j.include, colors: j.colors || 1, sides: j.sides || 1};
+    });
+
+    var gangResults = computeGangPlan(items, rows, envA, envB, gap, margin);
+    var sepPlan = computeSeparatePlan(items, rows, envA, envB, gap, margin);
+    var bestGang = gangResults.find(function(r){ return r.feasible; });
+
+    renderGangTable(gangResults);
+    renderLaneTable(bestGang);
+    renderSeparateTable(sepPlan);
+    renderRolloutReco(bestGang, sepPlan);
+  }
+
+  ["rolloutThicknessFilter", "rolloutPressFilter"].forEach(function(id){
+    document.getElementById(id).addEventListener("change", renderRolloutResults);
+  });
+
+  populateFilters();
+  renderStockTable();
+  renderResults();
+  renderJobsTable();
+  renderRolloutResults();
+})();
+</script>
